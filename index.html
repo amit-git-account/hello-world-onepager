@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <main class="container">
+
+    <!-- Badge -->
+    <div class="badge">✦ Welcome to the internet</div>
+
+    <!-- Hero -->
+    <h1 class="hero-title">
+      Hello,<br />
+      <span class="gradient-text">World.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Every great journey starts with a single line.<br />
+      This is ours — simple, bold, and full of possibility.
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="cta-group">
+      <a href="#cards" class="btn btn-primary">Explore ↓</a>
+      <a href="#" class="btn btn-ghost">Learn More</a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+
+    <!-- Cards section -->
+    <section id="cards" class="cards-section">
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Say Hello</h3>
+        <p>Two words that have launched a thousand programs. The timeless tradition of greeting the world with code.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <h3>Make It Beautiful</h3>
+        <p>Because even the simplest message deserves to look stunning. Design is how it works and how it feels.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Ship It</h3>
+        <p>From a blank file to a live site. Every big idea starts exactly like this — one step, then another.</p>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <blockquote class="quote">
+      <span class="quote-mark">"</span>
+      The journey of a thousand miles begins with a single step.
+      <footer>— Lao Tzu</footer>
+    </blockquote>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>Made with <span class="heart">♥</span> and pure HTML &amp; CSS &nbsp;·&nbsp; Hello, World 2025</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Subtle parallax on blobs
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      document.querySelector('.blob-1').style.transform = `translate(${x}px, ${y}px)`;
+      document.querySelector('.blob-2').style.transform = `translate(${-x}px, ${-y}px)`;
+      document.querySelector('.blob-3').style.transform = `translate(${x * 0.5}px, ${-y * 0.5}px)`;
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card, .quote').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
